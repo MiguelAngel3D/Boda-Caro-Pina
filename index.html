@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Invitación - Carolina & Miguel Ángel</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Quicksand:wght@400;500&family=Alex+Brush&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- SECCIÓN 1 -->
+  <section class="inicio">
+    <h1>Carolina<br>&<br>Miguel Ángel</h1>
+    <p>Aquí comienza nuestra aventura... contigo:</p>
+  <!-- Placeholder para saludo personalizado; se mostrará si la URL incluye ?name=... -->
+  <p id="greeting" class="greeting" aria-live="polite" aria-hidden="true"></p>
+  </section>
+
+  <!-- SECCIÓN 2 -->
+  <section class="portada">
+    <div class="foto-boda">
+      <img src="portada.jpg" alt="Foto novios">
+    </div>
+    <div class="fecha-boda">
+      <div class="mes">JUNIO</div>
+      <h1>19</h1>
+      <div class="detalles">
+        <span>VIERNES</span>
+        <span>19:00h</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament"><img src="ornament.png" alt=""></div>
+
+  <!-- SECCIÓN 3 -->
+  <section>
+    <div class="texto">
+      <p><em>Cuando dos almas se reconocen,<br>
+      el tiempo se detiene<br>
+      y comienza la eternidad.</em><br><br>
+      Con inmensa ilusión,<br>
+      nos encantaría que nos acompañárais<br>
+      y fuérais parte de este día tan especial.</p>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 4 - Asistencia -->
+  <section class="asistencia-wrap">
+    <div class="asistencia">
+      <h2>Asistencia</h2>
+      <p>Haz clic en el sobre para<br>confirmar tu presencia</p>
+
+      <a class="envelope" href="https://docs.google.com/forms/d/e/1FAIpQLSfzvlc7uoFODJsazkSWqM-OmKIc60O--MydkmSvTVd_B6f9Cw/viewform" target="_blank">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19h13A2.5 2.5 0 0 0 21 16.5v-9A2.5 2.5 0 0 0 18.5 5h-13A2.5 2.5 0 0 0 3 7.5z" />
+          <path d="M21 7.5l-9 6-9-6" />
+        </svg>
+      </a>
+      <p class="small-note"><em>Confirmar asistencia hasta 1 mes antes de la fecha del evento</em></p>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN 5 - Banquete -->
+  <section class="banquete">
+    <h2>Lugar de Celebración</h2>
+    <div class="title-uppercase">CORTIJO LA REBANADILLA</div>
+    <div class="divider"></div>
+  <img src="banquete.png" alt="Foto del banquete" class="banquete-photo">
+    <p>Carretera de Churriana<br>Málaga</p>
+    <p>19:00 h</p>
+    <a href="https://maps.app.goo.gl/5ziF6evMcwpVJAew5" target="_blank">
+      <svg class="map-icon" viewBox="0 0 24 24">
+        <path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7z" fill="none" stroke="#444" stroke-width="1.5"/>
+        <circle cx="12" cy="9" r="2.5" fill="#444" />
+      </svg>
+    </a>
+  </section>
+
+  <div class="ornament"><img src="ornament.png" alt=""></div>
+
+
+  <section class="niños">
+    <h2>Niños</h2>
+    <p>Para poder disfrutar plenamente de la ocasión, hemos decidido que nuestra boda sea un evento solo para adultos.</p>
+  </section>
+
+    <div class="ornament"><img src="ornament.png" alt=""></div>
+
+    <section class="regalo">
+    <h2>Regalo</h2>
+    <p>Vuestra presencia será nuestro mayor regalo. No obstante,<br>
+    para quienes deseen tener un detalle con nosotros,<br>
+		indicamos a continuación nuestro número de cuenta.</p>
+    
+    <div class="cuenta-bancaria" onclick="copiarCuenta()" title="Haz clic para copiar">
+      <div class="cuenta-label">Número de cuenta</div>
+      <div class="cuenta-numero" id="numeroCuenta">ES08 0049 4434 2623 1004 5757</div>
+      <div class="cuenta-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <p class="cuenta-nota" id="cuentaMensaje"></p>
+  </section>
+
+
+  <!-- Foto decorativa -->
+  <section class="foto-decorativa">
+    <img src="pie.jpg" alt="Foto decorativa">
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>Nuestra Boda</h2>
+    <p>📅 <strong>19 de Junio de 2026</strong></p>
+    <p>📍 Cortijo La Rebanadilla, Carretera de Churriana (Málaga)</p>
+
+    <div id="contador">
+      <div class="bloque"><span id="dias">0</span><small>Días</small></div>
+      <div class="bloque"><span id="horas">0</span><small>Horas</small></div>
+      <div class="bloque"><span id="minutos">0</span><small>Minutos</small></div>
+      <div class="bloque"><span id="segundos">0</span><small>Segundos</small></div>
+    </div>
+  </footer>
+
+  <!-- SECCIÓN CONTACTO -->
+  <section class="contacto">
+    <p>Carolina: 618 12 93 27</p>
+    <p>Miguel Ángel: 637 89 17 00</p>
+  </section>
+
+  <script>
+    // Función para copiar número de cuenta al portapapeles
+    function copiarCuenta(){
+      const cuenta = document.getElementById('numeroCuenta').textContent;
+      const mensaje = document.getElementById('cuentaMensaje');
+      
+      // Intentar copiar al portapapeles
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(cuenta)
+          .then(()=>{
+            mensaje.textContent = '✓ Número de cuenta copiado';
+            mensaje.style.color = '#5e7052';
+            setTimeout(()=>{ mensaje.textContent = ''; }, 3000);
+          })
+          .catch(()=>{
+            mensaje.textContent = 'No se pudo copiar. Selecciona y copia manualmente.';
+            mensaje.style.color = '#d9534f';
+          });
+      } else {
+        // Fallback para navegadores antiguos
+        const el = document.createElement('textarea');
+        el.value = cuenta;
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        try{
+          document.execCommand('copy');
+          mensaje.textContent = '✓ Número de cuenta copiado';
+          mensaje.style.color = '#5e7052';
+          setTimeout(()=>{ mensaje.textContent = ''; }, 3000);
+        }catch(err){
+          mensaje.textContent = 'No se pudo copiar automáticamente';
+          mensaje.style.color = '#d9534f';
+        }
+        document.body.removeChild(el);
+      }
+    }
+
+    // Inserta nombre personalizado desde el parámetro URL (?name=...) sin usar innerHTML para evitar XSS
+    (function(){
+      try{
+        const params = new URLSearchParams(window.location.search);
+        let name = params.get('name') || params.get('nombre');
+        if(!name) return;
+        // URLSearchParams decodes percent-encoding but not plus-to-space in some contexts
+        name = name.replace(/\+/g,' ');
+        const el = document.getElementById('greeting');
+        if(el){
+          el.textContent = `~ ${name} ~`;
+          // expose to assistive tech
+          el.setAttribute('aria-hidden','false');
+          // allow the browser to paint then add visible class to trigger transition
+          requestAnimationFrame(()=> requestAnimationFrame(()=> el.classList.add('visible')));
+        }
+        // opcional: personalizar el título de la página
+        document.title = `${name} — ${document.title}`;
+      }catch(e){
+        // no bloquear si algo falla
+        console.error('Error al leer nombre de URL:', e);
+      }
+    })();
+
+    const fechaBoda = new Date("June 19, 2026 19:00:00").getTime();
+    function actualizarContador(){
+      const ahora = Date.now();
+      const diff = fechaBoda - ahora;
+      if(diff <= 0){
+        document.getElementById('contador').innerHTML = '<div style="font-size:18px">💍 ¡Hoy es el gran día! 💐</div>';
+        return;
+      }
+      const dias = Math.floor(diff / (1000*60*60*24));
+      const horas = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const minutos = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const segundos = Math.floor((diff % (1000*60)) / 1000);
+      document.getElementById('dias').textContent = dias;
+      document.getElementById('horas').textContent = horas.toString().padStart(2,'0');
+      document.getElementById('minutos').textContent = minutos.toString().padStart(2,'0');
+      document.getElementById('segundos').textContent = segundos.toString().padStart(2,'0');
+    }
+    actualizarContador();
+    setInterval(actualizarContador,1000);
+  </script>
+</body>
+</html>

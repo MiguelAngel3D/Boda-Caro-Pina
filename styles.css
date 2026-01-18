@@ -1,0 +1,175 @@
+:root{
+  --verde:#5e7052;
+  --beige:#f1f1e8;
+  --paper:#fbfaf8;
+  --texto:#444;
+  --sombra:0 6px 18px rgba(0,0,0,0.08);
+  --borde-suave:1px solid rgba(0,0,0,0.03);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Playfair Display",serif;
+  background:var(--paper) radial-gradient(circle at 10% 20%,rgba(0,0,0,0.02) 0.5px,transparent 0.6px),
+    radial-gradient(circle at 70% 80%,rgba(0,0,0,0.015) 0.6px,transparent 0.8px),
+    linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.14));
+  background-size:220px 220px,180px 180px,cover;
+  background-position:0 0,70% 80%,center;
+  background-attachment:scroll,scroll,fixed;
+  background-blend-mode:overlay;
+  color:var(--texto);
+  text-align:center;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;
+  background:url('paper-texture.jpg') center/cover no-repeat;
+  opacity:0.5;pointer-events:none;z-index:-1;
+}
+section{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(12px,4vh,40px) clamp(12px,2vw,24px)}
+
+/* Ornamento separador */
+.ornament{text-align:center;padding:clamp(8px,2vh,16px) 0}
+.ornament img{width:auto;height:75px;opacity:0.6}
+
+
+/* Tipografía común */
+.inicio h1,.inicio p,.greeting,.asistencia h2,.banquete h2,.regalo h2,footer h2{font-family:'Great Vibes',cursive;color:#4f4f4f}
+.asistencia p,.banquete p,.banquete .title-uppercase,.regalo p,footer p{font-family:'Playfair Display',serif;color:#444}
+.inicio small,.asistencia .small-note,.banquete .click-note{font-family:'Quicksand',sans-serif;color:#666;font-size:13px}
+
+/* Sección 1 - Inicio */
+.inicio h1{font-size:52px;line-height:1.1}
+.inicio p{font-size:26px;color:#7d7d6e;margin-top:18px}
+.inicio p.greeting{font-size:clamp(8px,10vw,30px);line-height:1.05;margin-top:28px;font-family:'Playfair Display',serif;font-style:normal}
+.inicio small{color:#777;margin-top:36px;display:block}
+
+/* Sección 2 - Portada */
+.portada{padding:clamp(16px,4vh,36px) clamp(12px,2vw,24px)}
+.foto-boda{
+  width:300px;height:300px;border-radius:50%;overflow:hidden;
+  border:6px solid #f2f2f2;box-shadow:var(--sombra);
+  display:flex;align-items:center;justify-content:center;margin-bottom:clamp(8px,2vh,20px);
+}
+.foto-boda img{width:100%;height:100%;object-fit:cover}
+.fecha-boda .mes{font-size:16px;letter-spacing:2px;color:#666;margin-bottom:8px;text-transform:uppercase;font-weight:500}
+.fecha-boda h1{font-size:72px;margin:6px 0;font-weight:400;color:var(--texto)}
+.fecha-boda .detalles{display:flex;gap:36px;justify-content:center;color:#666}
+
+/* Sección 3 - Texto */
+.texto{max-width:520px;margin:0 auto;font-size:18px;line-height:1.9;padding:clamp(8px,2vh,16px)}
+.texto em{font-style:italic;font-size:20px}
+
+/* Saludo personalizado */
+.greeting{
+  margin-top:12px;font-size:clamp(50px,15vw,180px);line-height:1.05;
+  opacity:0;display:inline-block;will-change:opacity;
+}
+@keyframes fadeInSlow{from{opacity:0}to{opacity:1}}
+.greeting.visible{animation:fadeInSlow 3200ms cubic-bezier(.22,.9,.28,1) 1s forwards}
+
+/* Sección 4 - Asistencia */
+.asistencia-wrap{display:flex;justify-content:center;padding:clamp(12px,3vh,24px) clamp(12px,2vw,24px)}
+.asistencia{
+  width:360px;background:linear-gradient(180deg,#fff,#fbfaf8);
+  border-radius:40px;padding:36px 28px;box-shadow:var(--sombra);border:var(--borde-suave);
+}
+.asistencia h2{font-size:36px;margin-bottom:12px}
+.asistencia p{font-size:18px;margin:8px 0}
+.asistencia .small-note{margin-top:12px}
+.asistencia .envelope{
+  width:56px;height:56px;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;border:2px solid rgba(0,0,0,0.08);cursor:pointer;
+}
+.asistencia .envelope svg{width:36px;height:36px;fill:none;stroke:#444;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Sección 5 - Banquete */
+.banquete,.regalo{max-width:520px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(12px,2vw,24px);text-align:center}
+.banquete{max-width:420px}
+.banquete-photo{
+  margin:12px auto 18px;width:100%;max-width:360px;border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);border:var(--borde-suave);
+}
+.banquete h2,.regalo h2{font-size:40px;margin-bottom:10px}
+.regalo h2{font-size:36px}
+.banquete .title-uppercase{font-size:18px;letter-spacing:2px;margin-bottom:10px}
+.banquete .divider{width:60px;height:6px;margin:12px auto;border-bottom:1px solid rgba(0,0,0,0.08);border-top:1px solid rgba(0,0,0,0.02);opacity:0.6}
+.banquete p,.regalo p{font-size:18px;margin:6px 0}
+.banquete .map-icon{width:48px;margin:18px auto 0;opacity:0.9;cursor:pointer}
+
+/* Número de cuenta bancaria */
+.cuenta-bancaria{
+  display:inline-block;
+  background:transparent;
+  border:none;
+  border-radius:8px;
+  padding:16px 24px;
+  margin:20px auto;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  position:relative;
+}
+.cuenta-bancaria:hover{
+  background:rgba(94,112,82,0.05);
+  box-shadow:0 4px 12px rgba(94,112,82,0.1);
+}
+.cuenta-bancaria:active{transform:scale(0.98)}
+.cuenta-label{
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:500;
+  color:#666;
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+.cuenta-numero{
+  font-family:'Courier New',monospace;
+  font-size:18px;
+  font-weight:600;
+  color:var(--texto);
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.cuenta-icon{
+  display:flex;
+  justify-content:center;
+  color:var(--texto);
+  opacity:0.6;
+}
+.cuenta-nota{
+  font-family:'Quicksand',sans-serif;
+  font-size:13px;
+  min-height:20px;
+  margin-top:8px;
+  font-weight:500;
+}
+
+/* Sección - Niños */
+.niños{max-width:520px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(12px,2vw,24px);text-align:center}
+.niños h2{font-family:'Great Vibes',cursive;font-size:36px;color:#4f4f4f;margin-bottom:10px}
+.niños p{font-family:'Playfair Display',serif;color:#444;font-size:18px;margin:6px 0}
+
+/* Foto decorativa */
+.foto-decorativa{padding:clamp(16px,4vh,36px) clamp(12px,2vw,24px)}
+.foto-decorativa img{
+  width:100%;max-width:600px;height:auto;
+  border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  border:var(--borde-suave);
+}
+
+
+/* Footer */
+footer{
+  padding:clamp(20px,5vh,48px) 20px;background:var(--beige);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,14px);
+}
+footer h2{font-size:40px;color:var(--verde);margin-bottom:0}
+footer p{color:#333;margin:4px 0;font-size:18px}
+#contador{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.bloque{background:#fff;border-radius:12px;padding:12px 14px;min-width:86px;box-shadow:0 6px 14px rgba(0,0,0,0.06)}
+.bloque span{display:block;font-weight:700;font-size:26px;color:var(--verde)}
+.bloque small{display:block;font-size:13px;color:#666;margin-top:6px}
+
+/* Sección Contacto */
+.contacto{max-width:520px;margin:0 auto;padding:clamp(12px,3vh,28px) clamp(12px,2vw,24px);text-align:center}
+.contacto h2{font-family:'Great Vibes',cursive;font-size:36px;color:#4f4f4f;margin-bottom:10px}
+.contacto p{display:flex;justify-content:space-between;max-width:400px;margin:8px auto;font-family:'Playfair Display',serif;color:#444;font-size:14px}
